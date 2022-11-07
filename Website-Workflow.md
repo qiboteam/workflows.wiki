@@ -22,3 +22,14 @@ More info on the actions:
 - [configure-pages](https://github.com/actions/configure-pages) is extracting some configurations useful for the other actions, but from the framework config files in the repo: it will work for Next.js, it won't for Sphinx (for which we will configure manually)
 - [upload-pages-artifact](https://github.com/actions/upload-pages-artifact) is the specialized version of [upload-artifact](https://github.com/actions/upload-artifact), that allows to upload some files/folders from the workflow, to later download and analyze them; on top of the ancestor, it is packaging the content in a suitable way for GH Pages
 - [deploy-pages](https://github.com/actions/deploy-pages) is the actual one finally publishing the website
+
+## Second stage: improvements
+
+We can refine the workflows, e.g. saving some time for the objects that are not modified (this will allow to scale better afterwards, when we will compile multiple versions/repos together).
+
+The action to use is [cache](https://github.com/actions/cache).
+
+An example is available in the (partially broken) Qibo Gang website: https://github.com/qibogang/qibogang.github.io/actions/runs/3344234234/workflow
+
+> **Note**
+> Speaking of: I would replace that broken website with Matteo's website as soon as possible, and I would also run the workflow from there, such that we can really use as an experimental sandbox for `qiboteam` (but the workflows I'd keep in this repo, we simply need to call from that repo with [Reusable Workflows](https://docs.github.com/en/actions/using-workflows/reusing-workflows))
