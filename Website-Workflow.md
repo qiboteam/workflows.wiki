@@ -25,7 +25,7 @@ More info on the actions:
 
 ## Second stage: improvements
 
-We can refine the workflows, e.g. saving some time for the objects that are not modified (this will allow to scale better afterwards, when we will compile multiple versions/repos together).
+We can refine the workflows, e.g. saving some time for the objects that are not modified (this will allow scaling better afterwards, when we will compile multiple versions/repos together).
 
 The action to use is [cache](https://github.com/actions/cache).
 
@@ -33,3 +33,15 @@ An example is available in the (partially broken) Qibo Gang website: https://git
 
 > **Note**
 > Speaking of: I would replace that broken website with Matteo's website as soon as possible, and I would also run the workflow from there, such that we can really use as an experimental sandbox for `qiboteam` (but the workflows I'd keep in this repo, we simply need to call from that repo with [Reusable Workflows](https://docs.github.com/en/actions/using-workflows/reusing-workflows))
+
+## Third stage: multiple versions
+
+Let's start compiling on tags, and deploy at scoped paths (with tag version), e.g. https://qibogang.github.io/qibolab/v4.2.0, such that we can start linking multiple versions on Matteo's website.
+
+## Fourth stage: integrate better
+
+At some point, possibly in many months, I'd start:
+- adapting a Sphinx theme to Matteo's theme (so including the navbar/footer in the theme itself, discarding iframes), possibly reusing the components somehow (we could include React in the theme, and add a package.json with the dependency on a `@qibo/theme` or `@qibo/components` package)
+- possibly compile current version (stable & dev) in the website itself, to get even smoother navigation
+  - for this we'd probably like to actually compile Sphinx without a theme, and style from the Next.js side; we need Sphinx for extracting the docstrings, but we want to transform everything else in the compilation
+  - however, this is very later to come
