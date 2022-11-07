@@ -7,3 +7,18 @@ We are going to use the new publishing source feature, instead of committing to 
 
 ## First stage: publish sphinx documentation
 
+The first request of Stefano was to just publish Sphinx docs on GH Pages, and not to publish directly in the website, i.e. all-in-one.
+So, we'll need two separate workflows at this stage:
+1. publish sphinx docs
+2. publish the Matteo's Next.js website
+
+You can do both of them similarly:
+- for Matteo's website, there is a starter workflow explicitly [for Next.js](https://github.com/actions/starter-workflows/blob/main/pages/nextjs.yml), so copy that one, checking out [Matteo's repo](https://github.com/qibogang/lorefais-app)
+  - it can be further simplified, e.g. we don't need to detect which package manager to use, but choose one.
+  - I'd propose `pnpm`, but for the time being Matteo was using `npm`, and then `yarn`. So if he confirms we stick to `yarn`, and maybe later upgrade
+- for Sphinx: you can truncate the initial part of the job (the one generating the Next.js site), and replace with Sphinx instructions - the rest is the same
+
+More info on the actions:
+- [configure-pages](https://github.com/actions/configure-pages) is extracting some configurations useful for the other actions, but from the framework config files in the repo: it will work for Next.js, it won't for Sphinx (for which we will configure manually)
+- [upload-pages-artifact](https://github.com/actions/upload-pages-artifact) is the specialized version of [upload-artifact](https://github.com/actions/upload-artifact), that allows to upload some files/folders from the workflow, to later download and analyze them; on top of the ancestor, it is packaging the content in a suitable way for GH Pages
+- [deploy-pages](https://github.com/actions/deploy-pages) is the actual one finally publishing the website
