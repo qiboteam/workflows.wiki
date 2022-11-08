@@ -29,7 +29,7 @@ We can refine the workflows, e.g. saving some time for the objects that are not 
 
 The action to use is [cache](https://github.com/actions/cache).
 
-An example is available in the (partially broken) Qibo Gang website: https://github.com/qibogang/qibogang.github.io/actions/runs/3344234234/workflow
+An example is available in the Qibo Gang website: https://github.com/qibogang/qibogang.github.io/blob/master/.github/workflows/publish.yml
 
 > **Note**
 > Speaking of: I would replace that broken website with Matteo's website as soon as possible, and I would also run the workflow from there, such that we can really use as an experimental sandbox for `qiboteam` (but the workflows I'd keep in this repo, we simply need to call from that repo with [Reusable Workflows](https://docs.github.com/en/actions/using-workflows/reusing-workflows))
